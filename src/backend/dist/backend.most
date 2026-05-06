@@ -1,0 +1,172 @@
+// Version: 1.0.0
+type AwardEntry__87318697 =
+  {date : Text; description : Text; issuer : Text; title : Text};
+type CertificationEntry__8679222 =
+  {
+    credentialId : ?Text;
+    date : Text;
+    issuer : Text;
+    name : Text;
+    url : ?Text
+  };
+type ContactSection__630660807 =
+  {
+    email : Text;
+    fullName : Text;
+    github : Text;
+    linkedIn : Text;
+    location : Text;
+    phone : Text;
+    website : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EducationEntry__485370370 =
+  {
+    degree : Text;
+    endDate : Text;
+    field : Text;
+    gpa : ?Text;
+    institution : Text;
+    startDate : Text
+  };
+type ExperienceEntry__710590077 =
+  {
+    bullets : [Text];
+    company : Text;
+    endDate : Text;
+    isCurrent : Bool;
+    location : Text;
+    startDate : Text;
+    title : Text
+  };
+type ExternalBlob__671167343 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type LanguageEntry__104835440 = {language : Text; proficiency : Text};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OpenSourceEntry__734926721 =
+  {
+    contributions : [Text];
+    description : Text;
+    project : Text;
+    role : Text;
+    url : ?Text
+  };
+type PdfRecord__340927071 =
+  {
+    blob : ExternalBlob__671167343;
+    owner : UserId__455626443;
+    resumeId : ResumeId__489902915;
+    updatedAt : Timestamp__1039025101
+  };
+type ProjectEntry__879303705 =
+  {
+    bullets : [Text];
+    description : Text;
+    name : Text;
+    technologies : [Text];
+    url : ?Text
+  };
+type PublicationEntry__693401654 =
+  {
+    date : Text;
+    description : Text;
+    publisher : Text;
+    title : Text;
+    url : ?Text
+  };
+type ResumeId__450474765 = Nat;
+type ResumeId__489902915 = ResumeId__450474765;
+type ResumeSections__200938322 =
+  {
+    awards : [AwardEntry__87318697];
+    certifications : [CertificationEntry__8679222];
+    contact : ?ContactSection__630660807;
+    education : [EducationEntry__485370370];
+    experience : [ExperienceEntry__710590077];
+    languages : [LanguageEntry__104835440];
+    openSourceContributions : [OpenSourceEntry__734926721];
+    projects : [ProjectEntry__879303705];
+    publications : [PublicationEntry__693401654];
+    skills : [SkillGroup__1055056670];
+    summary : ?SummarySection__273325720;
+    techSkillsProficiency : [TechSkillProficiency__1038377169];
+    volunteerWork : [VolunteerEntry__82959934]
+  };
+type Resume__444704314 =
+  {
+    createdAt : Timestamp__1039025101;
+    id : ResumeId__489902915;
+    isPublic : Bool;
+    owner : UserId__455626443;
+    sections : ResumeSections__200938322;
+    shareToken : ShareToken__921025077;
+    targetRole : Text;
+    templateId : Nat;
+    title : Text;
+    updatedAt : Timestamp__1039025101
+  };
+type ShareToken__88370002 = Text;
+type ShareToken__921025077 = ShareToken__88370002;
+type SkillGroup__1055056670 = {category : Text; skills : [Text]};
+type SummarySection__273325720 = {content : Text};
+type TailoringId__519868898 = TailoringId__739792472;
+type TailoringId__739792472 = Nat;
+type TailoringSession__1031355700 =
+  {
+    createdAt : Timestamp__1039025101;
+    id : TailoringId__519868898;
+    jobDescription : Text;
+    matchScore : Nat;
+    owner : UserId__455626443;
+    resumeId : ResumeId__489902915;
+    suggestions : [TailoringSuggestion__637525435]
+  };
+type TailoringSuggestion__637525435 =
+  {original : Text; reason : Text; sectionName : Text; suggested : Text};
+type TechSkillProficiency__1038377169 = {level : Nat; skill : Text};
+type Timestamp__1039025101 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserId__455626443 = UserId__158757552;
+type VolunteerEntry__82959934 =
+  {
+    description : Text;
+    endDate : Text;
+    organization : Text;
+    role : Text;
+    startDate : Text
+  };
+actor {
+  stable nextResumeId : [var Nat];
+  stable nextTailoringId : [var Nat];
+  stable pdfs :
+    {
+      var root : Node__46230540<ResumeId__450474765, PdfRecord__340927071>;
+      var size : Nat__490723111
+    };
+  stable resumes :
+    {
+      var root : Node__46230540<ResumeId__450474765, Resume__444704314>;
+      var size : Nat__490723111
+    };
+  stable tailorings :
+    {
+      var root :
+        Node__46230540<ResumeId__450474765,
+                        List__415060402<TailoringSession__1031355700>>;
+      var size : Nat__490723111
+    }
+};

@@ -1,0 +1,215 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type VolunteerEntry = 
+ record {
+   description: text;
+   endDate: text;
+   organization: text;
+   role: text;
+   startDate: text;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TemplateCategory = 
+ variant {
+   ats;
+   creative;
+   minimal;
+   modern;
+ };
+type TechSkillProficiency = 
+ record {
+   level: nat;
+   skill: text;
+ };
+type TailoringSuggestion = 
+ record {
+   original: text;
+   reason: text;
+   sectionName: text;
+   suggested: text;
+ };
+type TailoringSession = 
+ record {
+   createdAt: Timestamp;
+   id: TailoringId;
+   jobDescription: text;
+   matchScore: nat;
+   owner: UserId;
+   resumeId: ResumeId;
+   suggestions: vec TailoringSuggestion;
+ };
+type TailoringId = nat;
+type SummarySection = record {content: text;};
+type SkillGroup = 
+ record {
+   category: text;
+   skills: vec text;
+ };
+type ShareToken = text;
+type ResumeTemplate = 
+ record {
+   category: TemplateCategory;
+   colorScheme: text;
+   description: text;
+   id: nat;
+   name: text;
+ };
+type ResumeSections = 
+ record {
+   awards: vec AwardEntry;
+   certifications: vec CertificationEntry;
+   contact: opt ContactSection;
+   education: vec EducationEntry;
+   experience: vec ExperienceEntry;
+   languages: vec LanguageEntry;
+   openSourceContributions: vec OpenSourceEntry;
+   projects: vec ProjectEntry;
+   publications: vec PublicationEntry;
+   skills: vec SkillGroup;
+   summary: opt SummarySection;
+   techSkillsProficiency: vec TechSkillProficiency;
+   volunteerWork: vec VolunteerEntry;
+ };
+type ResumeInput = 
+ record {
+   sections: ResumeSections;
+   targetRole: text;
+   templateId: nat;
+   title: text;
+ };
+type ResumeId = nat;
+type Resume = 
+ record {
+   createdAt: Timestamp;
+   id: ResumeId;
+   isPublic: bool;
+   owner: UserId;
+   sections: ResumeSections;
+   shareToken: ShareToken;
+   targetRole: text;
+   templateId: nat;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type PublicationEntry = 
+ record {
+   date: text;
+   description: text;
+   publisher: text;
+   title: text;
+   url: opt text;
+ };
+type ProjectEntry = 
+ record {
+   bullets: vec text;
+   description: text;
+   name: text;
+   technologies: vec text;
+   url: opt text;
+ };
+type PdfRecord = 
+ record {
+   "blob": ExternalBlob;
+   owner: UserId;
+   resumeId: ResumeId;
+   updatedAt: Timestamp;
+ };
+type OpenSourceEntry = 
+ record {
+   contributions: vec text;
+   description: text;
+   project: text;
+   role: text;
+   url: opt text;
+ };
+type LanguageEntry = 
+ record {
+   language: text;
+   proficiency: text;
+ };
+type ExternalBlob = blob;
+type ExperienceEntry = 
+ record {
+   bullets: vec text;
+   company: text;
+   endDate: text;
+   isCurrent: bool;
+   location: text;
+   startDate: text;
+   title: text;
+ };
+type EducationEntry = 
+ record {
+   degree: text;
+   endDate: text;
+   field: text;
+   gpa: opt text;
+   institution: text;
+   startDate: text;
+ };
+type ContactSection = 
+ record {
+   email: text;
+   fullName: text;
+   github: text;
+   linkedIn: text;
+   location: text;
+   phone: text;
+   website: text;
+ };
+type CertificationEntry = 
+ record {
+   credentialId: opt text;
+   date: text;
+   issuer: text;
+   name: text;
+   url: opt text;
+ };
+type AwardEntry = 
+ record {
+   date: text;
+   description: text;
+   issuer: text;
+   title: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  createResume: (input: ResumeInput) -> (Resume);
+  deletePDF: (resumeId: ResumeId) -> (bool);
+  deleteResume: (id: ResumeId) -> (bool);
+  duplicateResume: (id: ResumeId) -> (opt Resume);
+  getPDF: (resumeId: ResumeId) -> (opt PdfRecord) query;
+  getPublicResume: (shareToken: ShareToken) -> (opt Resume) query;
+  getResume: (id: ResumeId) -> (opt Resume) query;
+  listResumes: () -> (vec Resume) query;
+  listTailoringSessions: (resumeId: ResumeId) -> (vec TailoringSession) query;
+  listTemplates: () -> (vec ResumeTemplate) query;
+  setResumePublic: (id: ResumeId, isPublic: bool) -> (bool);
+  storePDF: (resumeId: ResumeId, pdfBlob: ExternalBlob) -> (bool);
+  storeTailoringResult: (resumeId: ResumeId, jobDescription: text,
+   suggestions: vec TailoringSuggestion, matchScore: nat) ->
+   (TailoringSession);
+  tailorResume: (resumeId: ResumeId, jobDescription: text) ->
+   (TailoringSession);
+  updateResume: (id: ResumeId, input: ResumeInput) -> (bool);
+}

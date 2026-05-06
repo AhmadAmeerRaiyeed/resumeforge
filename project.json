@@ -1,0 +1,28 @@
+{
+  "overview": "A full-featured resume builder where users can create resumes from scratch or choose from 12 professionally designed templates. Includes a smart job description tailoring engine that analyzes job postings and suggests keywords, skills, and bullet points to maximize resume-job alignment. Features a live split-screen editor with real-time PDF preview, creative new resume sections, autosave, and one-click PDF export.",
+  "features": [
+    "12 professionally designed resume templates with live preview gallery",
+    "Create resume from scratch or customize a template",
+    "Split-screen editor with live PDF preview",
+    "AI-powered job description tailoring with match score",
+    "Smart keyword and skill suggestions from job postings",
+    "Creative sections: Open Source Contributions, Tech Skills with Proficiency, Publications, Awards",
+    "Drag-to-reorder sections and entries",
+    "Autosave every 30 seconds with visual confirmation",
+    "PDF generation and download",
+    "Resume management dashboard with duplicate, rename, delete",
+    "Dark mode support",
+    "User authentication via Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "resume",
+    "career",
+    "job-search",
+    "templates",
+    "ai",
+    "productivity",
+    "pdf"
+  ],
+  "last_updated": "2026-05-04T06:35:29.781Z"
+}
